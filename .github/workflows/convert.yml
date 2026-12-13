@@ -1,0 +1,12 @@
+name: convert
+on: workflow_dispatch
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - run: uv run convert.py models.json --upload
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}

@@ -1,0 +1,28 @@
+---
+license: $license
+base_model: $source
+base_model_relation: quantized
+library_name: ctranslate2
+pipeline_tag: $pipeline_tag
+language: $language
+tags:
+$tags
+---
+
+# $title (CTranslate2)
+
+[CTranslate2](https://github.com/OpenNMT/CTranslate2) conversion of [$source](https://huggingface.co/$source), quantization: `$quantization`.$notes See the original model card for intended use and license terms, which apply to this conversion.
+
+Requires CTranslate2 >= $version.
+
+## Usage
+
+$usage
+
+## Conversion
+
+```
+$command
+```
+
+CTranslate2 $version, transformers $transformers_version.
