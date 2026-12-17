@@ -16,8 +16,13 @@ ORG = "CTranslate2HQ"
 TEMPLATE = Template(Path(__file__).with_name("model_card.md.tmpl").read_text())
 
 
+def repo_name(entry, quant):
+    # "repo_name" overrides the default <model>-ct2-<quantization> (for pre-existing repos)
+    return entry.get("repo_name") or f"{entry['source'].split('/')[-1]}-ct2-{quant}"
+
+
 def convert(entry, quant, out_root):
-    name = f"{entry['source'].split('/')[-1]}-ct2-{quant}"
+    name = repo_name(entry, quant)
     out = out_root / name
     cmd = ["ct2-transformers-converter", "--model", entry["source"],
            "--output_dir", str(out), "--quantization", quant, "--force"]
@@ -51,17 +56,39 @@ def main():
     p.add_argument("manifest")
     p.add_argument("--output", default="out")
     p.add_argument("--upload", action="store_true")
+    p.add_argument("--reconvert", action="store_true",
+                   help="reconvert and overwrite models that already exist on the Hub "
+                        "(by default, existing repos are skipped when uploading)")
+    p.add_argument("--only", action="append", metavar="SOURCE",
+                   help="only process this source model (e.g. google/translategemma-27b-it); repeatable")
     args = p.parse_args()
 
     models = json.loads(Path(args.manifest).read_text())["models"]
     api = HfApi() if args.upload else None
+    if args.only:
+        models = [m for m in models if m["source"] in args.only]
+        unknown = set(args.only) - {m["source"] for m in models}
+        if unknown:
+            p.error(f"not in manifest: {', '.join(sorted(unknown))}")
     for entry in models:
         for quant in entry["quantizations"]:
+            repo = f"{ORG}/{repo_name(entry, quant)}"
+            if api and not args.reconvert and api.repo_exists(repo):
+                print(f"Skipping {repo} (exists; use --reconvert to overwrite)")
+                continue
             name, out = convert(entry, quant, Path(args.output))
             if api:
-                repo = f"{ORG}/{name}"
                 api.create_repo(repo, exist_ok=True)
-                api.upload_folder(folder_path=str(out), repo_id=repo)
+                # Same process as a new model; on reconvert, also drop stale remote
+                # files (in the same commit) so the repo mirrors the fresh output.
+                stale = []
+                if args.reconvert:
+                    new = {f.relative_to(out).as_posix() for f in out.rglob("*") if f.is_file()}
+                    stale = [f for f in api.list_repo_files(repo)
+                             if f not in new and f != ".gitattributes"]
+                api.upload_folder(folder_path=str(out), repo_id=repo,
+                                  delete_patterns=stale or None,
+                                  commit_message="Reconvert model" if args.reconvert else None)
                 print(f"Uploaded {repo}")
 
 

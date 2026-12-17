@@ -3,10 +3,13 @@ name = "ct2-conversion-hf-hub"
 version = "0.1.0"
 description = "Reproducible conversion of Hugging Face models to CTranslate2, published to CTranslate2HQ"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = "==3.11.*"
 dependencies = [
     "ctranslate2",
     "transformers[torch]",
     "huggingface_hub",
     "sentencepiece",
 ]
+
+[tool.uv.sources]
+ctranslate2 = { path = "wheels/ctranslate2-4.9.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl" }

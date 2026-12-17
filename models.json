@@ -17,6 +17,25 @@
       ],
       "notes": " Only the text model is converted; the vision weights are not included.",
       "usage_file": "usage/translategemma-27b-it.md"
+    },
+    {
+      "source": "google/translategemma-4b-it",
+      "repo_name": "translategemma-4b-it-ct2",
+      "title": "TranslateGemma 4B",
+      "license": "gemma",
+      "pipeline_tag": "translation",
+      "language": [
+        "multilingual"
+      ],
+      "tags": [
+        "translation",
+        "gemma3"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": " Only the text model is converted; the vision weights are not included.",
+      "usage_file": "usage/translategemma-27b-it.md"
     }
   ]
 }

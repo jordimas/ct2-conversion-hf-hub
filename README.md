@@ -10,7 +10,9 @@ Dependencies are managed with [uv](https://docs.astral.sh/uv/).
 uv sync
 export HF_TOKEN=...                           # write access to CTranslate2HQ
 uv run convert.py models.json                 # convert everything in the manifest
-uv run convert.py models.json --upload        # convert and push to the Hub
+uv run convert.py models.json --upload        # convert and push to the Hub (skips repos that already exist)
+uv run convert.py models.json --upload --reconvert   # redo existing repos: same pipeline, overwrites files and removes stale ones
+uv run convert.py models.json --upload --reconvert --only google/translategemma-27b-it
 ```
 
 `models.json` lists the source models, quantizations and card metadata (`usage_file` points to a usage snippet; `$repo` is replaced by the Hub repo id). Model cards are rendered from `model_card.md.tmpl`. Output repos are named `CTranslate2HQ/<model>-ct2-<quantization>`.
