@@ -16,6 +16,22 @@ ORG = "CTranslate2HQ"
 TEMPLATE = Template(Path(__file__).with_name("model_card.md.tmpl").read_text())
 
 
+# Tokenizer/processor files copied next to the model whenever the source repo has them,
+# so converted repos work with AutoTokenizer/AutoProcessor. Entries can add more via "copy_files".
+DEFAULT_COPY_FILES = [
+    "added_tokens.json", "chat_template.jinja", "chat_template.json", "generation_config.json",
+    "merges.txt", "normalizer.json", "preprocessor_config.json", "processor_config.json",
+    "special_tokens_map.json", "spiece.model", "tokenizer.json", "tokenizer.model",
+    "tokenizer_config.json", "vocab.json", "vocab.txt",
+]
+
+
+def files_to_copy(entry):
+    available = set(HfApi().list_repo_files(entry["source"]))
+    wanted = [*DEFAULT_COPY_FILES, *entry.get("copy_files", [])]
+    return [f for f in dict.fromkeys(wanted) if f in available]
+
+
 def repo_name(entry, quant):
     # "repo_name" overrides the default <model>-ct2-<quantization> (for pre-existing repos)
     return entry.get("repo_name") or f"{entry['source'].split('/')[-1]}-ct2-{quant}"
@@ -26,8 +42,9 @@ def convert(entry, quant, out_root):
     out = out_root / name
     cmd = ["ct2-transformers-converter", "--model", entry["source"],
            "--output_dir", str(out), "--quantization", quant, "--force"]
-    if entry.get("copy_files"):
-        cmd += ["--copy_files", *entry["copy_files"]]
+    copy_files = files_to_copy(entry)
+    if copy_files:
+        cmd += ["--copy_files", *copy_files]
     subprocess.run(cmd, check=True)
     repo = f"{ORG}/{name}"
     usage_file = entry.get("usage_file")

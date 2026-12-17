@@ -15,7 +15,7 @@ uv run convert.py models.json --upload --reconvert   # redo existing repos: same
 uv run convert.py models.json --upload --reconvert --only google/translategemma-27b-it
 ```
 
-`models.json` lists the source models, quantizations and card metadata (`usage_file` points to a usage snippet; `$repo` is replaced by the Hub repo id). Model cards are rendered from `model_card.md.tmpl`. Output repos are named `CTranslate2HQ/<model>-ct2-<quantization>`.
+`models.json` lists the source models, quantizations and card metadata. Tokenizer/processor files present in the source repo are copied automatically (add extras with `copy_files`) (`usage_file` points to a usage snippet; `$repo` is replaced by the Hub repo id). Model cards are rendered from `model_card.md.tmpl`. Output repos are named `CTranslate2HQ/<model>-ct2-<quantization>`.
 
 ## Notes
 - Check the source model license allows redistribution of derivatives.
