@@ -11,6 +11,8 @@ import ctranslate2
 import transformers
 from huggingface_hub import HfApi
 
+from ct2_eval import evaluate
+
 ORG = "CTranslate2HQ"
 
 TEMPLATE = Template(Path(__file__).with_name("model_card.md.tmpl").read_text())
@@ -37,7 +39,7 @@ def repo_name(entry, quant):
     return entry.get("repo_name") or f"{entry['source'].split('/')[-1]}-ct2-{quant}"
 
 
-def convert(entry, quant, out_root):
+def convert(entry, quant, out_root, skip_eval=False):
     name = repo_name(entry, quant)
     out = out_root / name
     cmd = ["ct2-transformers-converter", "--model", entry["source"],
@@ -47,6 +49,14 @@ def convert(entry, quant, out_root):
         cmd += ["--copy_files", *copy_files]
     subprocess.run(cmd, check=True)
     repo = f"{ORG}/{name}"
+    evaluation = ""
+    if entry.get("eval") and not skip_eval:
+        result = evaluate(out, entry["eval"])
+        print(f"Eval {name}: {result}")
+        (out_root / f"{name}.eval.json").write_text(json.dumps(result, indent=2))
+        evaluation = (f"\n## Evaluation\n\n{result['dataset']}, {result['pair']}, first "
+                      f"{result['samples']} sentences, greedy decoding: "
+                      f"BLEU {result['bleu']}, chrF {result['chrf']}.\n")
     usage_file = entry.get("usage_file")
     usage = Path(usage_file).read_text() if usage_file else "See the original model card."
     usage = Template(usage).safe_substitute(repo=repo)
@@ -63,6 +73,7 @@ def convert(entry, quant, out_root):
         transformers_version=transformers.__version__,
         usage=usage.strip(),
         command=" ".join(cmd),
+        evaluation=evaluation,
     )
     (out / "README.md").write_text(card)
     return name, out
@@ -76,6 +87,8 @@ def main():
     p.add_argument("--reconvert", action="store_true",
                    help="reconvert and overwrite models that already exist on the Hub "
                         "(by default, existing repos are skipped when uploading)")
+    p.add_argument("--skip-eval", action="store_true",
+                   help="do not run the post-conversion evaluation (runs by default for entries with an \"eval\" block)")
     p.add_argument("--only", action="append", metavar="SOURCE",
                    help="only process this source model (e.g. google/translategemma-27b-it); repeatable")
     args = p.parse_args()
@@ -93,7 +106,7 @@ def main():
             if api and not args.reconvert and api.repo_exists(repo):
                 print(f"Skipping {repo} (exists; use --reconvert to overwrite)")
                 continue
-            name, out = convert(entry, quant, Path(args.output))
+            name, out = convert(entry, quant, Path(args.output), args.skip_eval)
             if api:
                 api.create_repo(repo, exist_ok=True)
                 # Same process as a new model; on reconvert, also drop stale remote

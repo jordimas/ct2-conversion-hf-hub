@@ -16,7 +16,38 @@
         "bfloat16"
       ],
       "notes": " Only the text model is converted; the vision weights are not included.",
-      "usage_file": "usage/translategemma-27b-it.md"
+      "usage_file": "usage/translategemma-27b-it.md",
+      "eval": {
+        "type": "flores-translategemma",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
+    },
+    {
+      "source": "google/translategemma-12b-it",
+      "repo_name": "translategemma-12b-it-ct2",
+      "title": "TranslateGemma 12B",
+      "license": "gemma",
+      "pipeline_tag": "translation",
+      "language": [
+        "multilingual"
+      ],
+      "tags": [
+        "translation",
+        "gemma3"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": " Only the text model is converted; the vision weights are not included.",
+      "usage_file": "usage/translategemma-27b-it.md",
+      "eval": {
+        "type": "flores-translategemma",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
     },
     {
       "source": "google/translategemma-4b-it",
@@ -35,7 +66,13 @@
         "bfloat16"
       ],
       "notes": " Only the text model is converted; the vision weights are not included.",
-      "usage_file": "usage/translategemma-27b-it.md"
+      "usage_file": "usage/translategemma-27b-it.md",
+      "eval": {
+        "type": "flores-translategemma",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
     }
   ]
 }

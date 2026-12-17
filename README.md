@@ -17,6 +17,9 @@ uv run convert.py models.json --upload --reconvert --only google/translategemma-
 
 `models.json` lists the source models, quantizations and card metadata. Tokenizer/processor files present in the source repo are copied automatically (add extras with `copy_files`) (`usage_file` points to a usage snippet; `$repo` is replaced by the Hub repo id). Model cards are rendered from `model_card.md.tmpl`. Output repos are named `CTranslate2HQ/<model>-ct2-<quantization>`.
 
+## Evaluation
+After every conversion, entries with an `eval` block in `models.json` are evaluated on the converted model (FLORES-200 devtest BLEU/chrF, first `samples` sentences, greedy decoding; see `ct2_eval.py`). The result is printed, saved as `out/<model>.eval.json` and added to the model card **before** the upload. Use `--skip-eval` to skip it.
+
 ## Notes
 - Check the source model license allows redistribution of derivatives.
 - Large models need a lot of RAM; GitHub-hosted runners may be too small.
