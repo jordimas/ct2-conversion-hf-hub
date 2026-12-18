@@ -210,6 +210,106 @@
         "tgt": "uk",
         "samples": 400
       }
+    },
+    {
+      "source": "google/gemma-3-27b-it",
+      "repo_name": "gemma-3-27b-it-ct2",
+      "title": "Gemma 3 27B IT",
+      "license": "gemma",
+      "pipeline_tag": "text-generation",
+      "language": [
+        "multilingual"
+      ],
+      "tags": [
+        "gemma3"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": " Only the text model is converted; the vision weights are not included.",
+      "usage_file": "usage/gemma3.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "gemma3",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
+    },
+    {
+      "source": "google/gemma-3-12b-it",
+      "repo_name": "gemma-3-12b-it-ct2",
+      "title": "Gemma 3 12B IT",
+      "license": "gemma",
+      "pipeline_tag": "text-generation",
+      "language": [
+        "multilingual"
+      ],
+      "tags": [
+        "gemma3"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": " Only the text model is converted; the vision weights are not included.",
+      "usage_file": "usage/gemma3.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "gemma3",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
+    },
+    {
+      "source": "google/gemma-3-4b-it",
+      "repo_name": "gemma-3-4b-it-ct2",
+      "title": "Gemma 3 4B IT",
+      "license": "gemma",
+      "pipeline_tag": "text-generation",
+      "language": [
+        "multilingual"
+      ],
+      "tags": [
+        "gemma3"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": " Only the text model is converted; the vision weights are not included.",
+      "usage_file": "usage/gemma3.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "gemma3",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
+    },
+    {
+      "source": "google/gemma-3-1b-it",
+      "repo_name": "gemma-3-1b-it-ct2",
+      "title": "Gemma 3 1B IT",
+      "license": "gemma",
+      "pipeline_tag": "text-generation",
+      "language": [
+        "multilingual"
+      ],
+      "tags": [
+        "gemma3"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": "",
+      "usage_file": "usage/gemma3.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "gemma3",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
     }
   ]
 }
