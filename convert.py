@@ -56,7 +56,7 @@ def convert(entry, quant, out_root, skip_eval=False):
         print(f"Eval {name}: {result}")
         (out_root / f"{name}.eval.json").write_text(json.dumps(result, indent=2))
         evaluation = (f"\n## Evaluation\n\n{result['dataset']}, {result['pair']}, first "
-                      f"{result['samples']} sentences, greedy decoding: "
+                      f"{result['samples']} sentences, greedy decoding, on CPU ({result['compute_type']}): "
                       f"BLEU {result['bleu']}, chrF {result['chrf']}.\n")
     usage_file = entry.get("usage_file")
     usage = Path(usage_file).read_text() if usage_file else "See the original model card."
