@@ -14,26 +14,36 @@ def _flores(src, tgt, n):
     return [r[src] for r in rows], [r[tgt] for r in rows]
 
 
-def _translategemma_messages(text, src, tgt):
-    return [{"role": "user", "content": [{"type": "text", "source_lang_code": src,
-                                          "target_lang_code": tgt, "text": text}]}]
+LANG_NAMES = {"en": "English", "uk": "Ukrainian"}
+
+# Prompt formats, each the one documented by the model family (same as in its usage snippet).
+PROMPTS = {
+    "translategemma": lambda t, s, g: [{"role": "user", "content": [
+        {"type": "text", "source_lang_code": s, "target_lang_code": g, "text": t}]}],
+    "tower": lambda t, s, g: [{"role": "user", "content": (
+        f"Translate the following {LANG_NAMES[s]} source text to {LANG_NAMES[g]}:\n"
+        f"{LANG_NAMES[s]}: {t}\n{LANG_NAMES[g]}: ")}],
+    "marco": lambda t, s, g: [{"role": "user", "content": (
+        f"Human: Please translate the following text into {LANG_NAMES[g]}: \n{t}")}],
+}
 
 
 def evaluate(model_dir, cfg, batch_size=16):
     """Run the eval described by a manifest entry's "eval" block against a converted model.
 
-    Supported types: "flores-translategemma" (BLEU/chrF on the first `samples` FLORES-200
-    devtest sentences, greedy decoding, TranslateGemma chat prompt).
+    Supported: {"type": "flores", "prompt": "translategemma"|"tower"|"marco", "src", "tgt",
+    "samples"} -- BLEU/chrF on the first `samples` FLORES-200 devtest sentences, greedy decoding.
     """
-    if cfg["type"] != "flores-translategemma":
-        raise ValueError(f"unknown eval type: {cfg['type']}")
+    if cfg["type"] != "flores" or cfg["prompt"] not in PROMPTS:
+        raise ValueError(f"unknown eval config: {cfg}")
+    make_messages = PROMPTS[cfg["prompt"]]
     src_lang, tgt_lang, n = cfg["src"], cfg["tgt"], cfg.get("samples", 400)
     sources, refs = _flores(src_lang, tgt_lang, n)
     tok = transformers.AutoTokenizer.from_pretrained(model_dir)
     gen = ctranslate2.Generator(str(model_dir), device="auto", compute_type="auto")
     prompts = []
     for s in sources:
-        text = tok.apply_chat_template(_translategemma_messages(s, src_lang, tgt_lang),
+        text = tok.apply_chat_template(make_messages(s, src_lang, tgt_lang),
                                        tokenize=False, add_generation_prompt=True)
         prompts.append(tok.convert_ids_to_tokens(tok.encode(text, add_special_tokens=False)))
     hyps = []

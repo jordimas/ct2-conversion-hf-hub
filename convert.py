@@ -2,6 +2,7 @@
 """Convert models listed in a JSON manifest to CTranslate2 and optionally upload them."""
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -120,6 +121,7 @@ def main():
                                   delete_patterns=stale or None,
                                   commit_message="Reconvert model" if args.reconvert else None)
                 print(f"Uploaded {repo}")
+                shutil.rmtree(out)  # converted models are tens of GB; keep disk free
 
 
 if __name__ == "__main__":

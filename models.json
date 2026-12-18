@@ -16,13 +16,15 @@
         "bfloat16"
       ],
       "notes": " Only the text model is converted; the vision weights are not included.",
-      "usage_file": "usage/translategemma-27b-it.md",
+      "usage_file": "usage/translategemma.md",
       "eval": {
-        "type": "flores-translategemma",
+        "type": "flores",
+        "prompt": "translategemma",
         "src": "en",
         "tgt": "uk",
         "samples": 400
-      }
+      },
+      "repo_name": "translategemma-27b-it-ct2"
     },
     {
       "source": "google/translategemma-12b-it",
@@ -41,9 +43,10 @@
         "bfloat16"
       ],
       "notes": " Only the text model is converted; the vision weights are not included.",
-      "usage_file": "usage/translategemma-27b-it.md",
+      "usage_file": "usage/translategemma.md",
       "eval": {
-        "type": "flores-translategemma",
+        "type": "flores",
+        "prompt": "translategemma",
         "src": "en",
         "tgt": "uk",
         "samples": 400
@@ -66,9 +69,143 @@
         "bfloat16"
       ],
       "notes": " Only the text model is converted; the vision weights are not included.",
-      "usage_file": "usage/translategemma-27b-it.md",
+      "usage_file": "usage/translategemma.md",
       "eval": {
-        "type": "flores-translategemma",
+        "type": "flores",
+        "prompt": "translategemma",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
+    },
+    {
+      "source": "Unbabel/Tower-Plus-2B",
+      "repo_name": "Tower-Plus-2B-ct2",
+      "title": "Tower-Plus-2B",
+      "license": "cc-by-nc-sa-4.0",
+      "pipeline_tag": "translation",
+      "language": [
+        "de",
+        "nl",
+        "is",
+        "es",
+        "fr",
+        "pt",
+        "uk",
+        "hi",
+        "zh",
+        "ru",
+        "cs",
+        "ko",
+        "ja",
+        "it",
+        "en",
+        "da",
+        "pl",
+        "hu",
+        "sv",
+        "no",
+        "ro",
+        "fi"
+      ],
+      "tags": [
+        "translation"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": "",
+      "usage_file": "usage/tower-plus.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "tower",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
+    },
+    {
+      "source": "Unbabel/Tower-Plus-9B",
+      "repo_name": "Tower-Plus-9B-ct2",
+      "title": "Tower-Plus-9B",
+      "license": "cc-by-nc-sa-4.0",
+      "pipeline_tag": "translation",
+      "language": [
+        "de",
+        "nl",
+        "is",
+        "es",
+        "fr",
+        "pt",
+        "uk",
+        "hi",
+        "zh",
+        "ru",
+        "cs",
+        "ko",
+        "ja",
+        "it",
+        "en",
+        "da",
+        "pl",
+        "hu",
+        "sv",
+        "no",
+        "ro",
+        "fi"
+      ],
+      "tags": [
+        "translation"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": "",
+      "usage_file": "usage/tower-plus.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "tower",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
+    },
+    {
+      "source": "ATH-MaaS/Marco-MT-Algharb",
+      "repo_name": "Marco-MT-Algharb-ct2",
+      "title": "Marco-MT-Algharb",
+      "license": "apache-2.0",
+      "pipeline_tag": "translation",
+      "language": [
+        "en",
+        "zh",
+        "ja",
+        "ko",
+        "ar",
+        "et",
+        "sr",
+        "ru",
+        "uk",
+        "cs",
+        "bho",
+        "de"
+      ],
+      "tags": [
+        "translation",
+        "qwen3"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": "",
+      "copy_files": [
+        "LICENSE",
+        "NOTICE"
+      ],
+      "usage_file": "usage/marco-mt.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "marco",
         "src": "en",
         "tgt": "uk",
         "samples": 400
