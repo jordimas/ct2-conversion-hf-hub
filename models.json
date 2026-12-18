@@ -310,6 +310,56 @@
         "tgt": "uk",
         "samples": 400
       }
+    },
+    {
+      "source": "google/gemma-4-12B-it",
+      "repo_name": "gemma-4-12b-it-ct2",
+      "title": "Gemma 4 12B IT",
+      "license": "apache-2.0",
+      "pipeline_tag": "text-generation",
+      "language": [
+        "multilingual"
+      ],
+      "tags": [
+        "gemma4"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": " Only the text model is converted; the vision and audio weights are not included.",
+      "usage_file": "usage/gemma3.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "gemma3",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
+    },
+    {
+      "source": "google/gemma-4-31B-it",
+      "repo_name": "gemma-4-31b-it-ct2",
+      "title": "Gemma 4 31B IT",
+      "license": "apache-2.0",
+      "pipeline_tag": "text-generation",
+      "language": [
+        "multilingual"
+      ],
+      "tags": [
+        "gemma4"
+      ],
+      "quantizations": [
+        "bfloat16"
+      ],
+      "notes": " Only the text model is converted; the vision and audio weights are not included.",
+      "usage_file": "usage/gemma3.md",
+      "eval": {
+        "type": "flores",
+        "prompt": "gemma3",
+        "src": "en",
+        "tgt": "uk",
+        "samples": 400
+      }
     }
   ]
 }
